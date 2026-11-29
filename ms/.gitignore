@@ -1,0 +1,6 @@
+build/
+dist/
+run/
+autonome/out/
+qrcodes/
+config/local/*.properties
