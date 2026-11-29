@@ -1,0 +1,43 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="mg.medapp.common.Html" %>
+<%
+    String ctx = request.getContextPath();
+    Object _user = request.getAttribute("user");
+    Object _role = request.getAttribute("role");
+%>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedApp</title>
+<style>
+  :root{--bg:#f5f7fa;--card:#fff;--txt:#1f2933;--mut:#6b7785;--pri:#0b7285;--dng:#c92a2a;--bd:#d9e0e7}
+  @media (prefers-color-scheme:dark){:root{--bg:#12181f;--card:#1a232c;--txt:#e6ebf0;--mut:#93a1b0;--pri:#3bc9db;--dng:#ff8787;--bd:#2c3945}}
+  *{box-sizing:border-box} body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+  nav{display:flex;gap:16px;align-items:center;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--bd)}
+  nav .brand{font-weight:700;color:var(--pri)} nav .sp{flex:1}
+  main{max-width:960px;margin:24px auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:20px;margin-bottom:16px}
+  a{color:var(--pri)} table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}
+  label{display:block;margin:12px 0 4px;font-weight:600} input,select,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--txt);font:inherit}
+  .btn{display:inline-block;padding:8px 14px;border:0;border-radius:6px;background:var(--pri);color:#fff;text-decoration:none;cursor:pointer;font:inherit}
+  .btn.sec{background:transparent;border:1px solid var(--bd);color:var(--txt)} .btn.dng{background:var(--dng);color:#fff}
+  .err{background:rgba(201,42,42,.12);border:1px solid var(--dng);padding:10px;border-radius:6px;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px} .mut{color:var(--mut)} form.inline{display:inline}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  a.chip{display:inline-block;padding:1px 8px;border:1px solid var(--bd);border-radius:12px;text-decoration:none;margin:2px 0}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">MedApp</span>
+  <a href="<%= ctx %>/home">Accueil</a>
+  <% if ("medecin".equals(_role)) { %><a href="<%= ctx %>/patients">Patients</a> <a href="<%= ctx %>/prediction">Prediction</a><% } %>
+  <% if ("patient".equals(_role)) { %><a href="<%= ctx %>/mon-dossier">Mon dossier</a><% } %>
+  <span class="sp"></span>
+  <% if (_user != null) { %>
+    <span class="mut"><%= Html.esc(_user) %> (<%= Html.esc(_role) %>)</span> <a href="<%= ctx %>/logout">Deconnexion</a>
+  <% } else { %><a href="<%= ctx %>/login">Connexion</a><% } %>
+</nav>
+<main>
